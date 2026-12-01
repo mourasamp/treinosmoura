@@ -80,21 +80,23 @@ label{display:block;font-weight:600}
 @media(max-width:760px){.treinos-main{max-width:560px}.gym-notice{margin-top:12px}}
 
 /* Cartões interativos da aba Treinos */
-.workout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 20px}
-.workout-tile{appearance:none;-webkit-appearance:none;position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:12px;min-height:158px;width:100%;padding:14px;border:1px solid #354256;border-radius:13px;background:linear-gradient(155deg,#293548 0%,#202b3b 55%,#192333 100%);color:#eef2f7;text-align:left;font:inherit;cursor:pointer;box-shadow:0 3px 8px #0002;transition:transform .15s,filter .15s,box-shadow .15s}
-.workout-tile:hover{filter:brightness(1.05);transform:translateY(-2px);box-shadow:0 6px 14px #0003}
-.workout-tile:active{transform:scale(.98)}
-.workout-tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.workout-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.workout-day{font-size:13px;font-weight:800;letter-spacing:.2px;text-transform:uppercase}
-.workout-status{font-size:10px;font-weight:800;padding:4px 7px;border-radius:6px;background:#39465a;color:#d6deea;white-space:nowrap}
-.workout-title{font-size:17px;line-height:1.18;font-weight:850;letter-spacing:-.25px;overflow-wrap:anywhere}
-.workout-date{font-size:12px;font-weight:650;opacity:.88}
-.workout-open{font-size:11px;font-weight:750;opacity:.8}
-.workout-tile.done{background:linear-gradient(155deg,#64c9a0,#269b70);border-color:#4fc59a;color:#062b1d}
-.workout-tile.done .workout-status{background:#ffffffaa;color:#075437}
-@media(min-width:700px){.workout-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:360px){.workout-grid{gap:8px}.workout-tile{padding:11px;min-height:150px}.workout-title{font-size:15px}.workout-status{font-size:9px}}
+.workout-grid{display:flex;flex-direction:column;gap:10px;margin:8px 0 18px}
+.wcard{position:relative;background:var(--card);color:var(--tx);border-radius:14px;border:1px solid #ffffff12;box-shadow:0 2px 6px #0002;overflow:hidden;transition:transform .12s}
+.wcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ac)}
+.wcard:active{transform:scale(.99)}
+.wmain{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:12px 54px 12px 18px}
+.wdate{font-size:12.5px;font-weight:700;color:var(--mut)}
+.wday{font-size:21px;font-weight:600;line-height:1.15;margin-top:1px;letter-spacing:-.2px}
+.wname{font-size:15px;font-weight:800;margin-top:8px}
+.wmeta{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.wchip{display:inline-flex;align-items:center;gap:6px;background:var(--acb);color:var(--ac);font-weight:700;font-size:13px;padding:3px 8px;border-radius:6px}
+.wchip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wkm{font-size:14px;font-weight:600}
+.wchk{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:0;border-radius:9px;border:2px solid #56688a;background:transparent;display:grid;place-items:center;cursor:pointer;color:#fff}
+.wchk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.wchk.on{background:var(--ac);border-color:var(--ac)}.wchk.on svg{opacity:1}
+.wmain:focus-visible,.wchk:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.t-reg{--ac:#2ea36a;--acb:#2ea36a2e}.t-prog{--ac:#3b8fe0;--acb:#3b8fe02e}.t-rod{--ac:#1fb5a6;--acb:#1fb5a62e}.t-int{--ac:#e8870c;--acb:#e8870c2e}.t-fart{--ac:#8b6cf0;--acb:#8b6cf02e}.t-tempo{--ac:#d64545;--acb:#d645452e}.t-leve{--ac:#6fbf4a;--acb:#6fbf4a2e}.t-teste{--ac:#e8b400;--acb:#e8b4002e}.t-def{--ac:#4f86c6;--acb:#4f86c62e}
 
 .detail-actions{float:right;display:flex;justify-content:flex-end;align-items:center;margin:0 0 8px 12px}
 .done-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #64748b;background:var(--pill);color:#cbd5e1;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:550;cursor:pointer}
@@ -124,6 +126,46 @@ label{display:block;font-weight:600}
 .credit b{color:var(--tx);font-weight:700}
 .credit a{display:inline-flex;align-items:center;gap:6px;color:#2dd4bf;font-weight:600;text-decoration:none;margin-top:2px}
 .credit a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lnk{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;padding:6px;margin-top:6px;cursor:pointer}
+.guide{position:fixed;inset:0;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(#243650 0%,#141d2b 45%,#10161f 100%);color:#eef2f7;padding:calc(22px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.gin{max-width:480px;margin:0 auto}
+.gin .logo{font-size:24px}
+.gh{font-size:25px;line-height:1.2;font-weight:800;margin:22px 0 8px;text-align:center}
+.gp{margin:0 0 16px;text-align:center;color:#b4c0d2;line-height:1.5;font-size:15px}
+.gtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#141d2b;border:1px solid #2c3a52}
+.gtabs button{border:0;background:transparent;color:#c4cfdf;font:inherit;font-size:14px;font-weight:700;padding:11px 6px;border-radius:9px;cursor:pointer}
+.gtabs button.on{background:#2dd4bf;color:#0b1a1f}
+.gstep{display:flex;gap:12px;align-items:flex-start;margin-top:10px;padding:14px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff1a}
+.gnum{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#06202a;background:linear-gradient(135deg,#2dd4bf,#4aa8ff)}
+.gtxt{line-height:1.5;font-size:15px;color:#d6deea;min-width:0}.gtxt b{color:#fff}
+.gico{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#ffffff22;vertical-align:middle;margin:0 2px}
+.gico svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gico svg .f{fill:#fff;stroke:none}
+.gok{background:#2dd4bf;color:#0b1a1f;font-weight:800;margin-top:20px}
+.gskip{display:block;width:100%;background:none;border:0;color:#9fb0c8;font:inherit;font-size:15px;padding:14px;margin-top:4px;cursor:pointer}
+.fgrid{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.fcard{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;color:var(--tx);background:var(--card);border:1px solid #ffffff12;border-radius:16px;padding:16px;box-shadow:0 2px 8px #0002;cursor:pointer}
+.fcard:active{transform:scale(.99)}
+.fic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#2dd4bf,#0080e8)}
+.fic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ftx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.ftx b{font-size:18px}.ftx small{font-size:14px;line-height:1.4;color:var(--mut)}
+.fch{flex:none;font-size:28px;color:var(--mut);line-height:1}
+.pc-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:#141d2b;border:1px solid #2c3a52;margin-bottom:14px}
+.pc-seg button{border:0;background:transparent;color:#c4cfdf;font:inherit;font-size:15px;font-weight:700;padding:11px 4px;border-radius:9px;cursor:pointer}
+.pc-seg button.on{background:#2dd4bf;color:#0b1a1f}
+.pc-l{display:block;font-weight:600;margin-top:14px}
+.pc-l input,.pc-trio input,.pc-duo input{font-size:20px;text-align:center;padding:12px 8px;margin-top:6px}
+.pc-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pc-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pc-trio label,.pc-duo label{font-weight:400;text-align:center}
+.pc-trio small,.pc-duo small{display:block;margin-top:4px;color:var(--mut);font-size:13px}
+.pc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pc-chips button{border:1px solid #3a4a63;background:var(--pill);color:var(--tx);font:inherit;font-size:14px;font-weight:600;border-radius:20px;padding:7px 14px;cursor:pointer}
+.pc-res{margin-top:18px;border-radius:15px;padding:16px;color:#eef2f7;border:1px solid #2f6f6b;background:linear-gradient(155deg,#1d3a46 0%,#1b2f44 60%,#192333 100%)}
+.pc-lab{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#2dd4bf}
+.pc-big{font-size:48px;font-weight:800;line-height:1.1;margin-top:6px;letter-spacing:-.5px}.pc-big small{font-size:18px;font-weight:600;color:#aeb9c9;margin-left:6px;letter-spacing:0}
+.pc-det{margin-top:12px;border-top:1px solid #ffffff1a;padding-top:10px}
+.pc-det div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px;color:#aeb9c9}.pc-det b{color:#fff}
+.pc-need{color:#aeb9c9;line-height:1.5;margin-top:6px}
 .nav{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(20,29,43,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #2c3a52;border-radius:18px 18px 0 0}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:#9fb0c8;font:inherit;font-size:12px;font-weight:600;padding:8px 0;border-radius:12px;cursor:pointer;transition:background .15s,color .15s}
 .nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -177,6 +219,8 @@ function home(){
    todayCard()+weekSummary()+avisoCard()+
    '</main>';
 }
+var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
 function treinos(){
   var ws=list(),out="",last="",gridOpen=false;
   ws.forEach(function(w){
@@ -187,13 +231,14 @@ function treinos(){
       out+='<div class="wk">'+esc(wl)+(editor?' <button class="wkedit" data-wk="'+wk+'" title="Editar nome da semana">✏️</button>':'')+'</div><div class="workout-grid">';
       last=wk;gridOpen=true;
     }
-    var dn=DS[(pd(w.date).getDay()+6)%7],ok=C[w.id];
-    var title=String(w.body||"Treino de corrida").split(/\r?\n/)[0].replace(/^TREINO\s*/i,"").trim()||"Treino de corrida";
-    out+='<button type="button" class="workout-tile'+(ok?' done':'')+'" data-open="'+esc(w.id)+'" aria-label="Abrir treino de '+esc(dn)+' '+dm(w.date)+'">'+
-      '<span class="workout-top"><span class="workout-day">'+esc(dn)+'</span><span class="workout-status">'+(ok?'✓ Executado':'Pendente')+'</span></span>'+
-      '<span class="workout-title">'+esc(title)+'</span>'+
-      '<span class="workout-date">'+dm(w.date)+'</span>'+
-      '<span class="workout-open">Toque para abrir →</span></button>';
+    var d=pd(w.date),dn=DN[d.getDay()],ok=!!C[w.id],tl=String(w.body||"").split(/\r?\n/)[0].trim(),k=kmOf(w);
+    var nm=tl.replace(/\s*-\s*[\d.,]+\s*km\s*$/i,"").trim()||"Treino de corrida",U=nm.toUpperCase();
+    var lb=/^TESTE/.test(U)?"Teste":cap(nm.replace(/^treino\s+(de\s+)?/i,"").toLowerCase()||"corrida");
+    var cl=/REGENERATIV/.test(U)?"reg":/PROGRESSIV/.test(U)?"prog":/RODAGEM/.test(U)?"rod":/INTERVAL/.test(U)?"int":/FARTLEK/.test(U)?"fart":/TEMPO/.test(U)?"tempo":/LEVE/.test(U)?"leve":/^TESTE/.test(U)?"teste":"def";
+    out+='<article class="wcard t-'+cl+(ok?' done':'')+'"><button type="button" class="wmain" data-open="'+esc(w.id)+'" aria-label="Abrir treino de '+esc(dn)+' '+dm(w.date)+'">'+
+      '<span class="wdate">'+d.getDate()+' de '+MES[d.getMonth()]+'</span><span class="wday">'+esc(dn)+'</span><span class="wname">'+esc(cap(nm.toLowerCase()))+'</span>'+
+      '<span class="wmeta"><span class="wchip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4.5" r="1.8"/><path d="M4.5 12.5 8 10l4-1.2 2.6 3 3.4 1M9.5 21l2-5.5 3 2.6 1 3.9M12.2 8.8l-1.2 4.4"/></svg>'+esc(lb)+'</span>'+(k?'<span class="wkm">• '+fk(k)+' km</span>':'')+'</span></button>'+
+      '<button type="button" class="wchk'+(ok?' on':'')+'" data-chk="'+esc(w.id)+'" role="checkbox" aria-checked="'+ok+'" aria-label="Marcar treino como feito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></article>';
   });
   if(gridOpen)out+='</div>';
   if(!ws.length)out='<div class="msg">Nenhum treino cadastrado ainda.</div>';
@@ -286,7 +331,7 @@ function params(){
   else mine='<p class="mut">Selecione acima a distância que você alcançou no teste de 12 minutos para ver seus ritmos personalizados.</p>';
   var tb='<div class="tw"><table class="pt"><thead><tr><th rowspan="2" class="dist">DISTÂNCIA</th><th colspan="4" class="hd">RITMOS (PACE) min/km</th></tr><tr><th>LEVE</th><th>MODERADO</th><th>FORTE</th><th>MUITO FORTE</th></tr></thead><tbody>'+
    PT.map(function(r,i){return '<tr class="'+(i%2?'alt':'')+(r[0]===t?' sel':'')+'"><td class="dc">'+fm(r[0])+' m</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>'}).join("")+'</tbody></table></div><p class="mut sm">Ritmos em minutos por quilômetro (min/km).</p>';
-  return '<header>'+logo()+'<h1>Parâmetros</h1></header><main>'+
+  return '<header>'+logo()+'<button class="back" id="bkf">‹ Voltar</button><h1>Parâmetros</h1></header><main>'+
   '<div class="card"><h2>Meus parâmetros</h2><label>Distância do meu teste de 12 minutos:<select id="sel-t">'+opts+'</select></label>'+mine+'</div>'+
   '<div class="card note"><b>💡 Recomendação:</b> Faça o teste de 12 minutos para obter a sua base na corrida.</div>'+
   '<div class="card"><h2>Tabela de ritmos</h2>'+tb+'</div>'+
@@ -309,20 +354,95 @@ function params(){
    <li>Após cada tiro de 80 m, caminhe por 60 segundos para baixar os batimentos antes de iniciar o próximo.</li></ul></li>
   <li><b>Volta à calma (Alongamento Muscular):</b> Finalize com alongamentos estáticos suaves para relaxar a musculatura.</li></ol></div></main>`;
 }
+function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function isMobile(){return isIOS()||/Android/i.test(navigator.userAgent)}
+function standalone(){return !!(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))}
+function guiaVisto(){try{return localStorage.getItem("guia")==="1"}catch(e){return false}}
+function setVisto(){try{localStorage.setItem("guia","1")}catch(e){}}
+var guide=isMobile()&&!standalone()&&!guiaVisto(),gtab=isIOS()?"ios":"and";
+function guideHtml(){
+  var ic={share:'<path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a1 1 0 0 0-1 1v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a1 1 0 0 0-1-1h-1"/>',plus:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/>',dots:'<circle class="f" cx="12" cy="5" r="1.7"/><circle class="f" cx="12" cy="12" r="1.7"/><circle class="f" cx="12" cy="19" r="1.7"/>'};
+  function I(k){return '<span class="gico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ic[k]+'</svg></span>'}
+  var ios=['<b>Abra este site no Safari.</b> Se você chegou por um link do WhatsApp ou do Instagram, escolha "Abrir no Safari" no menu do navegador interno, ou copie o link e cole no Safari.',
+   '<b>Toque no botão Compartilhar</b> '+I('share')+'. É o ícone de um quadrado com uma seta para cima, na barra do Safari (na parte de baixo da tela, ou no topo em alguns aparelhos).',
+   '<b>Role as opções para baixo</b> e toque em <b>"Adicionar à Tela de Início"</b> '+I('plus')+'.',
+   '<b>Confirme o nome</b> "Treinos Moura" e toque em <b>"Adicionar"</b>, no canto superior direito.',
+   '<b>Pronto!</b> O ícone aparece na sua tela inicial e o app abre em tela cheia, como um aplicativo.'];
+  var and=['<b>Abra este site no Chrome.</b> Se você chegou por um link de outro app, escolha "Abrir no Chrome" no menu, ou copie o link e cole no Chrome.',
+   '<b>Toque no menu</b> '+I('dots')+', os três pontinhos no canto superior direito.',
+   '<b>Toque em "Adicionar à tela inicial"</b> '+I('plus')+'. Em alguns aparelhos aparece como "Instalar app".',
+   '<b>Confirme</b> tocando em "Adicionar" ou "Instalar".',
+   '<b>Pronto!</b> O ícone aparece na sua tela inicial e o app abre em tela cheia, como um aplicativo.'];
+  var st=gtab==="ios"?ios:and;
+  return '<div class="guide" role="dialog" aria-modal="true" aria-label="Como adicionar o app à tela inicial"><div class="gin">'+logo()+
+   '<h2 class="gh">Instale o app na sua tela inicial</h2><p class="gp">Siga o passo a passo. Leva menos de 1 minuto e você acessa seus treinos com um toque.</p>'+
+   '<div class="gtabs"><button type="button" data-gt="ios" class="'+(gtab==="ios"?'on':'')+'">iPhone (Safari)</button><button type="button" data-gt="and" class="'+(gtab==="and"?'on':'')+'">Android (Chrome)</button></div>'+
+   st.map(function(h,i){return '<div class="gstep"><div class="gnum">'+(i+1)+'</div><div class="gtxt">'+h+'</div></div>'}).join("")+
+   '<button type="button" class="btn gok" id="g-ok">Já adicionei, entrar no site</button><button type="button" class="gskip" id="g-skip">Pular por agora</button></div></div>';
+}
 function credit(){
-  return '<footer class="credit"><div>Desenvolvido por <b>mourasamp</b></div><a href="https://www.instagram.com/lggmoura/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>@lggmoura</a></footer>';
+  return '<footer class="credit"><div>Desenvolvido por <b>mourasamp</b></div><div><button type="button" class="lnk" id="g-open">Como adicionar à tela inicial</button></div><a href="https://www.instagram.com/lggmoura/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>@lggmoura</a></footer>';
 }
 function nav(r){
-  var cur=r==="parametros"?"parametros":(r==="treinos"||r.indexOf("t-")===0)?"treinos":"home";
-  var I={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/>',treinos:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',parametros:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/>'};
-  var L=[["home","Início"],["treinos","Treinos"],["parametros","Parâmetros"]];
+  var cur=(r==="ferramentas"||r==="parametros"||r==="pace")?"ferramentas":(r==="treinos"||r.indexOf("t-")===0)?"treinos":"home";
+  var I={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/>',treinos:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',ferramentas:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>'};
+  var L=[["home","Início"],["treinos","Treinos"],["ferramentas","Ferramentas"]];
   return '<nav class="nav" aria-label="Navegação principal">'+L.map(function(x){return '<button type="button" data-nav="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'"'+(cur===x[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+I[x[0]]+'</svg>'+x[1]+'</button>'}).join("")+'</nav>';
+}
+var PC={mode:"pace",km:"",h:"",m:"",s:"",pm:"",ps:""};
+function pnum(v){var n=parseFloat(String(v==null?"":v).replace(",","."));return isFinite(n)&&n>0?n:0}
+function p2(n){return n<10?"0"+n:""+n}
+function fmtT(sec){sec=Math.round(sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return h>0?h+":"+p2(m)+":"+p2(x):m+":"+p2(x)}
+function fmtKm(k){return String(Math.round(k*100)/100).replace(".",",")}
+function fmtV(ps){return String(Math.round(3600/ps*10)/10).replace(".",",")+" km/h"}
+function pcHtml(){
+  var km=pnum(PC.km),T=pnum(PC.h)*3600+pnum(PC.m)*60+pnum(PC.s),P=pnum(PC.pm)*60+pnum(PC.ps),md=PC.mode;
+  function det(a){return '<div class="pc-det">'+a.map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join("")+'</div>'}
+  function need(t){return '<div class="pc-lab">Resultado</div><div class="pc-need">'+t+'</div>'}
+  if(md==="pace"){if(!km||!T)return need("Informe a distância e o tempo para calcular o pace.");var ps=T/km;
+    return '<div class="pc-lab">Seu pace</div><div class="pc-big">'+fmtT(ps)+'<small>min/km</small></div>'+det([["Velocidade média",fmtV(ps)],["Distância",fmtKm(km)+" km"],["Tempo",fmtT(T)]])}
+  if(md==="tempo"){if(!km||!P)return need("Informe a distância e o pace para calcular o tempo.");
+    return '<div class="pc-lab">Tempo total</div><div class="pc-big">'+fmtT(P*km)+'</div>'+det([["Pace",fmtT(P)+" min/km"],["Velocidade média",fmtV(P)],["Distância",fmtKm(km)+" km"]])}
+  if(!T||!P)return need("Informe o tempo e o pace para calcular a distância.");var d=T/P;
+  return '<div class="pc-lab">Distância</div><div class="pc-big">'+fmtKm(d)+'<small>km</small></div>'+det([["Em metros",fm(Math.round(d*1000))+" m"],["Tempo",fmtT(T)],["Pace",fmtT(P)+" min/km"]])
+}
+function paceCalc(){
+  var md=PC.mode;
+  function seg(k,t){return '<button type="button" data-pm="'+k+'" class="'+(md===k?'on':'')+'">'+t+'</button>'}
+  function val(f){return esc(PC[f])}
+  var fKm='<label class="pc-l">Distância (km)<input id="pc-km" inputmode="decimal" autocomplete="off" placeholder="Ex.: 5" value="'+val("km")+'"></label><div class="pc-chips">'+[["5","5 km"],["10","10 km"],["21,097","21,097 km"],["42,195","42,195 km"]].map(function(c){return '<button type="button" data-pk="'+c[0]+'">'+c[1]+'</button>'}).join("")+'</div>';
+  var fT='<div class="pc-l">Tempo<div class="pc-trio"><label><input id="pc-h" inputmode="numeric" autocomplete="off" placeholder="0" value="'+val("h")+'"><small>horas</small></label><label><input id="pc-m" inputmode="numeric" autocomplete="off" placeholder="0" value="'+val("m")+'"><small>min</small></label><label><input id="pc-s" inputmode="numeric" autocomplete="off" placeholder="0" value="'+val("s")+'"><small>seg</small></label></div></div>';
+  var fP='<div class="pc-l">Pace (min/km)<div class="pc-duo"><label><input id="pc-pm" inputmode="numeric" autocomplete="off" placeholder="0" value="'+val("pm")+'"><small>min</small></label><label><input id="pc-ps" inputmode="numeric" autocomplete="off" placeholder="0" value="'+val("ps")+'"><small>seg</small></label></div></div>';
+  var f=md==="pace"?fKm+fT:md==="tempo"?fKm+fP:fT+fP;
+  return '<header>'+logo()+'<button class="back" id="bkf">‹ Voltar</button><h1>Calculadora de pace</h1></header><main><div class="card"><h2>O que você quer calcular?</h2><div class="pc-seg">'+seg("pace","Pace")+seg("tempo","Tempo")+seg("dist","Distância")+'</div><p class="mut sm" style="margin:0">Preencha os outros dois campos. O pace é em minutos por quilômetro (min/km).</p>'+f+'<div class="pc-res" id="pc-res" aria-live="polite">'+pcHtml()+'</div><button type="button" class="btn sec" id="pc-clear">Limpar campos</button></div></main>';
+}
+function ferramentas(){
+  var A='<svg viewBox="0 0 24 24" aria-hidden="true">';
+  return '<header>'+logo()+'<h1>Ferramentas</h1></header><main><div class="fgrid">'+
+   '<button type="button" class="fcard" data-go="parametros"><span class="fic">'+A+'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg></span><span class="ftx"><b>Parâmetros</b><small>Consulte seus ritmos e ajuste sua distância de referência.</small></span><span class="fch">›</span></button>'+
+   '<button type="button" class="fcard" data-go="pace"><span class="fic">'+A+'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span class="ftx"><b>Calculadora de pace</b><small>Calcule o pace, o tempo ou a distância a partir dos outros dois valores.</small></span><span class="fch">›</span></button>'+
+   '</div></main>';
 }
 function render(){
   var r=route(),el=document.getElementById("app");
   var q=function(i){return document.getElementById(i)};
-  el.innerHTML=r==="treinos"?treinos():r==="parametros"?params():r.indexOf("t-")===0?detail(r.slice(2)):home();
-  el.innerHTML+=credit()+nav(r);
+  el.innerHTML=r==="treinos"?treinos():r==="parametros"?params():r==="ferramentas"?ferramentas():r==="pace"?paceCalc():r.indexOf("t-")===0?detail(r.slice(2)):home();
+  el.innerHTML+=credit()+nav(r)+(guide?guideHtml():"");
+  document.body.style.overflow=guide?"hidden":"";
+  [].forEach.call(el.querySelectorAll("[data-gt]"),function(b){b.onclick=function(){gtab=b.dataset.gt;render()}});
+  var fim=function(){setVisto();guide=false;render()};
+  if(q("g-ok"))q("g-ok").onclick=fim;
+  if(q("g-skip"))q("g-skip").onclick=fim;
+  if(q("g-open"))q("g-open").onclick=function(){guide=true;gtab=isIOS()?"ios":"and";render()};
+  if(q("bkf"))q("bkf").onclick=function(){go("ferramentas")};
+  [].forEach.call(el.querySelectorAll("[data-go]"),function(b){b.onclick=function(){go(b.dataset.go)}});
+  if(q("pc-res")){
+    var up=function(){q("pc-res").innerHTML=pcHtml()};
+    ["km","h","m","s","pm","ps"].forEach(function(f){var e=q("pc-"+f);if(e)e.oninput=function(){PC[f]=this.value;up()}});
+    [].forEach.call(el.querySelectorAll("[data-pk]"),function(b){b.onclick=function(){PC.km=b.dataset.pk;q("pc-km").value=b.dataset.pk;up()}});
+    [].forEach.call(el.querySelectorAll("[data-pm]"),function(b){b.onclick=function(){PC.mode=b.dataset.pm;render()}});
+    q("pc-clear").onclick=function(){PC={mode:PC.mode,km:"",h:"",m:"",s:"",pm:"",ps:""};render()};
+  }
   [].forEach.call(el.querySelectorAll("[data-nav]"),function(b){b.onclick=function(){if(editing&&isNew)delete W[editing];editing=null;isNew=false;go(b.dataset.nav)}});
   if(q("t-tr"))q("t-tr").onclick=function(){go("treinos")};
   [].forEach.call(el.querySelectorAll("[data-wk]"),function(b){b.onclick=function(){var k=b.dataset.wk,cur=(CFG.WL&&CFG.WL[k])||("Semana "+k);var n=prompt("Nome da semana (deixe vazio para voltar ao padrão):",cur);if(n===null)return;n=n.trim().slice(0,60);CFG.WL=CFG.WL||{};if(n&&n!=="Semana "+k)CFG.WL[k]=n;else delete CFG.WL[k];dirty=true;render()}});
@@ -332,6 +452,7 @@ function render(){
   if(q("quick-t"))q("quick-t").onchange=function(){try{localStorage.setItem("teste",this.value)}catch(e){}render()};
   if(q("go-pr"))q("go-pr").onclick=function(){go("parametros")};
   if(q("bk"))q("bk").onclick=function(){if(editing&&isNew)delete W[editing];editing=null;go("treinos")};
+  [].forEach.call(el.querySelectorAll("[data-chk]"),function(b){b.onclick=function(e){e.stopPropagation();var id=b.dataset.chk,y=window.scrollY;C[id]=!C[id];try{localStorage.setItem("chk",JSON.stringify(C))}catch(x){}render();window.scrollTo(0,y)}});
   [].forEach.call(el.querySelectorAll("[data-open]"),function(b){b.onclick=function(){go("t-"+b.dataset.open)}});
   if(q("chk"))q("chk").onclick=function(){var id=r.slice(2);C[id]=!C[id];try{localStorage.setItem("chk",JSON.stringify(C))}catch(e){}render()};
   if(q("new"))q("new").onclick=function(){var id="w"+Date.now().toString(36);W[id]={date:iso(new Date()),body:TPL};editing=id;isNew=true;go("t-"+id)};
