@@ -80,23 +80,24 @@ label{display:block;font-weight:600}
 @media(max-width:760px){.treinos-main{max-width:560px}.gym-notice{margin-top:12px}}
 
 /* Cartões interativos da aba Treinos */
-.workout-grid{display:flex;flex-direction:column;gap:10px;margin:8px 0 18px}
-.wcard{position:relative;background:var(--card);color:var(--tx);border-radius:14px;border:1px solid #ffffff12;box-shadow:0 2px 6px #0002;overflow:hidden;transition:transform .12s}
-.wcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--ac)}
-.wcard:active{transform:scale(.99)}
-.wmain{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:flex-start;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:12px 54px 12px 18px}
-.wdate{font-size:12.5px;font-weight:700;color:var(--mut)}
-.wday{font-size:21px;font-weight:600;line-height:1.15;margin-top:1px;letter-spacing:-.2px}
-.wname{font-size:15px;font-weight:800;margin-top:8px}
-.wmeta{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
-.wchip{display:inline-flex;align-items:center;gap:6px;background:var(--acb);color:var(--ac);font-weight:700;font-size:13px;padding:3px 8px;border-radius:6px}
-.wchip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wkm{font-size:14px;font-weight:600}
-.wchk{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:0;border-radius:9px;border:2px solid #56688a;background:transparent;display:grid;place-items:center;cursor:pointer;color:#fff}
-.wchk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
-.wchk.on{background:var(--ac);border-color:var(--ac)}.wchk.on svg{opacity:1}
-.wmain:focus-visible,.wchk:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
-.t-reg{--ac:#2ea36a;--acb:#2ea36a2e}.t-prog{--ac:#3b8fe0;--acb:#3b8fe02e}.t-rod{--ac:#1fb5a6;--acb:#1fb5a62e}.t-int{--ac:#e8870c;--acb:#e8870c2e}.t-fart{--ac:#8b6cf0;--acb:#8b6cf02e}.t-tempo{--ac:#d64545;--acb:#d645452e}.t-leve{--ac:#6fbf4a;--acb:#6fbf4a2e}.t-teste{--ac:#e8b400;--acb:#e8b4002e}.t-def{--ac:#4f86c6;--acb:#4f86c62e}
+.workout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 20px}
+.workout-tile{appearance:none;-webkit-appearance:none;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:12px;min-height:150px;width:100%;padding:14px 14px 14px 20px;border:1px solid #354256;border-radius:13px;background:linear-gradient(155deg,#293548 0%,#202b3b 55%,#192333 100%);color:#eef2f7;text-align:left;font:inherit;cursor:pointer;box-shadow:0 3px 8px #0002;transition:transform .12s,filter .12s}
+.workout-tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--ac)}
+.workout-tile:hover{filter:brightness(1.05)}
+.workout-tile:active{transform:scale(.98)}
+.workout-tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.workout-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.workout-day{font-size:13px;font-weight:800;letter-spacing:.2px;text-transform:uppercase}
+.workout-status{font-size:10px;font-weight:800;padding:4px 7px;border-radius:6px;background:#39465a;color:#d6deea;white-space:nowrap}
+.workout-title{font-size:16px;line-height:1.18;font-weight:850;letter-spacing:-.25px;overflow-wrap:anywhere}
+.workout-date{font-size:12px;font-weight:650;opacity:.88}
+.workout-open{font-size:11px;font-weight:750;opacity:.8}
+.workout-tile.done{background:linear-gradient(155deg,#64c9a0,#269b70);border-color:#4fc59a;color:#062b1d}
+.workout-tile.done .workout-status{background:#ffffffaa;color:#075437}
+.workout-tile.done::before{box-shadow:inset -2px 0 0 #00000026}
+@media(min-width:700px){.workout-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.workout-grid{gap:8px}.workout-tile{padding:11px 11px 11px 17px;min-height:140px}.workout-title{font-size:14px}.workout-status{font-size:9px}}
+.t-reg{--ac:#2ea36a}.t-prog{--ac:#3b8fe0}.t-rod{--ac:#1fb5a6}.t-int{--ac:#e8870c}.t-fart{--ac:#8b6cf0}.t-tempo{--ac:#d64545}.t-leve{--ac:#6fbf4a}.t-teste{--ac:#e8b400}.t-def{--ac:#4f86c6}
 
 .detail-actions{float:right;display:flex;justify-content:flex-end;align-items:center;margin:0 0 8px 12px}
 .done-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #64748b;background:var(--pill);color:#cbd5e1;border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;font-weight:550;cursor:pointer}
@@ -106,7 +107,7 @@ label{display:block;font-weight:600}
 .today .t-lab{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#2dd4bf}
 .today .t-title{font-size:20px;font-weight:800;line-height:1.25;margin-top:6px}
 .today .t-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;color:#aeb9c9;font-size:14px}
-.today .pill{background:#ffffff1a;color:#c4cfdf}.today .pill.ok{background:#d8f3e2;color:#157a3c}
+.today .pill{padding:5px 12px;border-radius:20px;font-size:13px;font-weight:700;white-space:nowrap;background:#ffffff1a;color:#c4cfdf}.today .pill.ok{background:#d8f3e2;color:#157a3c}
 .today .btn{background:#2dd4bf;color:#0b1a1f;font-weight:700;margin-top:14px}
 .wsum,.aviso{margin:14px 0 0;padding:16px;border-radius:15px;color:#eef2f7}
 .wsum .t-lab,.aviso .t-lab{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#2dd4bf}
@@ -166,12 +167,24 @@ label{display:block;font-weight:600}
 .pc-det{margin-top:12px;border-top:1px solid #ffffff1a;padding-top:10px}
 .pc-det div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14px;color:#aeb9c9}.pc-det b{color:#fff}
 .pc-need{color:#aeb9c9;line-height:1.5;margin-top:6px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.qbtn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:10px;padding:12px;border-radius:13px;border:1px solid #354256;background:linear-gradient(155deg,#293548 0%,#192333 100%);color:#eef2f7;font:inherit;font-size:14px;font-weight:700;line-height:1.2;text-align:left;cursor:pointer;box-shadow:0 3px 8px #0002}
+.qbtn:active{transform:scale(.98)}
+.qbtn svg{flex:none;width:22px;height:22px;fill:none;stroke:#2dd4bf;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cd-big{font-size:34px;font-weight:800;line-height:1.1;margin-top:6px}.cd-big small{font-size:16px;font-weight:600;color:#aeb9c9;margin-left:6px}
+.cd-sub{margin-top:8px;color:#c4cfdf;font-size:14px;line-height:1.45}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.st{background:#ffffff0d;border:1px solid #ffffff14;border-radius:12px;padding:12px}.st b{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.1}.st span{display:block;margin-top:4px;font-size:12px;color:#aeb9c9}
+.medals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;margin-top:14px}
+.md{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;font-size:11px;font-weight:700;line-height:1.2;color:#d6deea}
+.md .mi{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#2dd4bf33,#0080e833);border:2px solid #2dd4bf}
+.md.lock{color:#7f8ca3}.md.lock .mi{filter:grayscale(1);opacity:.4;border-color:#3a4a63;background:#ffffff0d}
 .nav{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(20,29,43,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #2c3a52;border-radius:18px 18px 0 0}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;color:#9fb0c8;font:inherit;font-size:12px;font-weight:600;padding:8px 0;border-radius:12px;cursor:pointer;transition:background .15s,color .15s}
 .nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav button.on{background:#2dd4bf26;color:#2dd4bf}
 .nav button:active{transform:scale(.97)}
-</style></head><body><div id="app"></div><script id="data" type="application/json">{"W":{"s2sab":{"date":"2026-12-19","body":"DESCANSO ATIVO - 3 KM\n\nRealizar:\n\n- Caminhada leve por 30 minutos em terreno plano;\n- Mobilidade leve, sem forçar quadril/quadríceps;\n- Sem corrida forte hoje.\n\nObjetivo: recuperar e não sobrecarregar.\n\nBom descanso!!"},"s3ter":{"date":"2026-12-22","body":"NATAÇÃO LEVE - RECUPERAÇÃO\n\nRealizar:\n\n- 20 a 30 minutos de natação leve, esforço 3/10;\n- Crawl confortável, com pernada leve;\n- Sem tiros, sem pernada forte e sem forçar quadril/quadríceps;\n- Se tiver flutuador/pull buoy, pode usar para reduzir a pernada.\n\nSem corrida nesta semana.\n\n- REGRA DA DOR:\nDor 0-2/10 e normal no dia seguinte: pode manter. Acima de 2/10 ou pior no dia seguinte: reduza ou pare e priorize descanso.\n\nBom treino!!"},"s3sab":{"date":"2026-12-26","body":"NATAÇÃO LEVE - RECUPERAÇÃO\n\nRealizar:\n\n- 20 a 30 minutos de natação leve, esforço 3/10;\n- Ritmo confortável, respirando bem;\n- Sem tiros, sem pernada forte e sem forçar quadril/quadríceps;\n- Terminar se sentindo melhor do que começou.\n\nSem corrida nesta semana.\n\n- REGRA DA DOR:\nDor 0-2/10 e normal no dia seguinte: pode manter. Acima de 2/10 ou pior no dia seguinte: reduza ou pare e priorize descanso.\n\nBom treino!!"},"s4ter":{"date":"2026-12-29","body":"TREINO DE RODAGEM LEVE - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n20 a 25 minutos L, esforço 3/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s4sab":{"date":"2027-01-02","body":"TREINO DE RODAGEM LEVE - 6 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 minutos L, esforço 3-4/10. Sem intervalado.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s5ter":{"date":"2027-01-05","body":"TREINO DE RODAGEM LEVE - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n20 a 25 minutos L, esforço 3/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s5sab":{"date":"2027-01-09","body":"TREINO DE RODAGEM LEVE - 6 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 minutos L, esforço 3-4/10. Manter o ritmo confortável do início ao fim.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s6ter":{"date":"2027-01-12","body":"TREINO DE RODAGEM LEVE - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n25 minutos L, esforço 3/10.\n\nOpcional somente se a dor estiver 0-2/10 há pelo menos 2 semanas: 4x20 segundos soltos, esforço máximo 6/10, caminhando de volta.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s6sab":{"date":"2027-01-16","body":"TREINO DE RODAGEM LEVE - 6 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 a 35 minutos L, esforço 3-4/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s7ter":{"date":"2027-01-19","body":"TREINO DE RODAGEM LEVE - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n25 minutos L, esforço 3/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s7sab":{"date":"2027-01-23","body":"TREINO DE RODAGEM LEVE - 6 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 a 35 minutos L, esforço 3-4/10.\n\nOpcional somente se a dor estiver 0-2/10 e normal no dia seguinte: 4x20 segundos soltos, sem sprint.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s8ter":{"date":"2027-01-26","body":"TREINO REGENERATIVO - 4 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n20 minutos L, esforço 3/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s8sab":{"date":"2027-01-30","body":"AVALIAÇÃO DE RECUPERAÇÃO - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 minutos L, esforço 3/10, sem meta de pace e sem teste.\n\nObjetivo: confirmar se a dor está 0-2/10 durante a corrida e normal no dia seguinte.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"}},"CFG":{"name":"Equipe","WL":{"202649":"Semana 0 - Piloto","202650":"Semana 1 – Adaptação","202651":"Semana 2 – Desenvolvimento","202652":"Semana 3 - Recuperação sem corrida","202653":"Semana 4 - Recuperação","202701":"Semana 5 - Base leve","202702":"Semana 6 - Base leve","202703":"Semana 7 - Consolidação","202704":"Semana 8 - Avaliação de recuperação"},"AVISO":"Foco total em recuperação, sem teste e sem corrida nesta semana: musculação segunda, quarta e sexta sem reproduzir a dor, natação leve terça e sábado, quinta e domingo descanso. A corrida volta leve só se a dor ficar 0-2/10 e normal no dia seguinte."}}</script><script id="appjs">
+</style></head><body><div id="app"></div><script id="data" type="application/json">{"W":{"s2sab":{"date":"2026-12-19","body":"DESCANSO ATIVO - 3 KM\n\nRealizar:\n\n- Caminhada leve por 30 minutos em terreno plano;\n- Mobilidade leve, sem forçar quadril/quadríceps;\n- Sem corrida forte hoje.\n\nObjetivo: recuperar e não sobrecarregar.\n\nBom descanso!!"},"s3ter":{"date":"2026-12-22","body":"NATAÇÃO LEVE - RECUPERAÇÃO\n\nRealizar:\n\n- 20 a 30 minutos de natação leve, esforço 3/10;\n- Crawl confortável, com pernada leve;\n- Sem tiros, sem pernada forte e sem forçar quadril/quadríceps;\n- Se tiver flutuador/pull buoy, pode usar para reduzir a pernada.\n\nSem corrida nesta semana.\n\n- REGRA DA DOR:\nDor 0-2/10 e normal no dia seguinte: pode manter. Acima de 2/10 ou pior no dia seguinte: reduza ou pare e priorize descanso.\n\nBom treino!!"},"s3sab":{"date":"2026-12-26","body":"NATAÇÃO LEVE - RECUPERAÇÃO\n\nRealizar:\n\n- 20 a 30 minutos de natação leve, esforço 3/10;\n- Ritmo confortável, respirando bem;\n- Sem tiros, sem pernada forte e sem forçar quadril/quadríceps;\n- Terminar se sentindo melhor do que começou.\n\nSem corrida nesta semana.\n\n- REGRA DA DOR:\nDor 0-2/10 e normal no dia seguinte: pode manter. Acima de 2/10 ou pior no dia seguinte: reduza ou pare e priorize descanso.\n\nBom treino!!"},"s4ter":{"date":"2026-12-29","body":"TREINO DE RODAGEM LEVE - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n20 a 25 minutos L, esforço 3/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s4sab":{"date":"2027-01-02","body":"TREINO DE RODAGEM LEVE - 6 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 minutos L, esforço 3-4/10. Sem intervalado.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s5ter":{"date":"2027-01-05","body":"TREINO DE RODAGEM LEVE - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n20 a 25 minutos L, esforço 3/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s5sab":{"date":"2027-01-09","body":"TREINO DE RODAGEM LEVE - 6 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 minutos L, esforço 3-4/10. Manter o ritmo confortável do início ao fim.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s6ter":{"date":"2027-01-12","body":"TREINO DE RODAGEM LEVE - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n25 minutos L, esforço 3/10.\n\nOpcional somente se a dor estiver 0-2/10 há pelo menos 2 semanas: 4x20 segundos soltos, esforço máximo 6/10, caminhando de volta.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s6sab":{"date":"2027-01-16","body":"TREINO DE RODAGEM LEVE - 6 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 a 35 minutos L, esforço 3-4/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s7ter":{"date":"2027-01-19","body":"TREINO DE RODAGEM LEVE - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n25 minutos L, esforço 3/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s7sab":{"date":"2027-01-23","body":"TREINO DE RODAGEM LEVE - 6 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 a 35 minutos L, esforço 3-4/10.\n\nOpcional somente se a dor estiver 0-2/10 e normal no dia seguinte: 4x20 segundos soltos, sem sprint.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s8ter":{"date":"2027-01-26","body":"TREINO REGENERATIVO - 4 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n20 minutos L, esforço 3/10.\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"},"s8sab":{"date":"2027-01-30","body":"AVALIAÇÃO DE RECUPERAÇÃO - 5 KM\n\nRealizar:\n\n- AQUECIMENTO:\n10 minutos caminhando ou em ritmo L;\n\n- TREINO PRINCIPAL:\n30 minutos L, esforço 3/10, sem meta de pace e sem teste.\n\n- OBJETIVO:\nRecuperar sem dor, com dor 0-2/10 durante a corrida e normal no dia seguinte;\n\n- DESAQUECIMENTO:\n5 a 10 minutos caminhando;\n\n- ALONGAMENTO MUSCULAR LEVE, sem forçar quadril/quadríceps\n\n- REGRA DA DOR:\nDor 0-2/10, sem mudar a passada e normal no dia seguinte: pode manter. Acima de 2/10, mudando a passada ou pior no dia seguinte: pare a corrida, caminhe e não force a próxima sessão.\n\nBom treino!!"}},"CFG":{"name":"Equipe","WL":{"202649":"Semana 0 - Piloto","202650":"Semana 1 – Adaptação","202651":"Semana 2 – Desenvolvimento","202652":"Semana 3 - Recuperação sem corrida","202653":"Semana 4 - Recuperação","202701":"Semana 5 - Base leve","202702":"Semana 6 - Base leve","202703":"Semana 7 - Consolidação","202704":"Semana 8 - Avaliação de recuperação"},"AVISO":"Foco total em recuperação, sem teste e sem corrida nesta semana: musculação segunda, quarta e sexta sem reproduzir a dor, natação leve terça e sábado, quinta e domingo descanso. A corrida volta leve só se a dor ficar 0-2/10 e normal no dia seguinte."}}</script><script id="appjs">
 var D=JSON.parse(document.getElementById("data").textContent),W=D.W,CFG=D.CFG,C={},editor=false,editing=null,isNew=false,dirty=false,taps=0,tt=null,PIN='1234';
 try{C=JSON.parse(localStorage.getItem("chk")||"{}")}catch(e){}
 var NM="";try{NM=localStorage.getItem("nome")||""}catch(e){}
@@ -212,11 +225,57 @@ function avisoCard(){
   if(!a&&!editor)return "";
   return '<section class="aviso" aria-label="Recado do treinador"><div class="t-lab">Recado do treinador</div>'+(a?'<p>'+esc(a)+'</p>':'<p>Nenhum recado ainda.</p>')+(editor?'<button class="ed" id="aviso-ed">✏️ '+(a?'Editar recado':'Adicionar recado')+'</button>':'')+'</section>';
 }
+function statsAll(){
+  var ws=list(),t=iso(new Date()),S={ws:ws,t:t,done:0,total:ws.length,kd:0,kt:0,streak:0,best:0,wc:0,testDone:false},wm={},run=0;
+  ws.forEach(function(w){var k=kmOf(w),d=!!C[w.id],wk=wkn(pd(w.date)),tl=String((w.body||"").split("\n")[0]||"").trim();
+    S.kt+=k;if(d){S.done++;S.kd+=k;run++;if(run>S.best)S.best=run}else if(w.date<=t)run=0;
+    (wm[wk]=wm[wk]||{n:0,d:0}).n++;if(d)wm[wk].d++;
+    if(/^AVALIAÇÃO/i.test(tl)&&d)S.testDone=true});
+  Object.keys(wm).forEach(function(k){if(wm[k].n&&wm[k].n===wm[k].d)S.wc++});
+  for(var i=ws.length-1;i>=0;i--){var w=ws[i];if(w.date>t)continue;if(w.date===t&&!C[w.id])continue;if(C[w.id])S.streak++;else break}
+  return S;
+}
+function atalhosCard(){
+  var A='<svg viewBox="0 0 24 24" aria-hidden="true">';
+  return '<div class="quick"><button type="button" class="qbtn" data-go="pace">'+A+'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>Calculadora de pace</button>'+
+   '<button type="button" class="qbtn" data-go="parametros">'+A+'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg>Parâmetros</button></div>';
+}
+function countdownCard(S){
+  var w=S.ws.filter(function(x){return x.date>=S.t&&/^AVALIAÇÃO/i.test(String((x.body||"").split("\n")[0]||"").trim())})[0];
+  if(!w)return "";
+  var d=pd(w.date),days=Math.round((d-pd(S.t))/864e5),tl=String((w.body||"").split("\n")[0]||"").trim().toLowerCase();
+  var head=days===0?"É hoje!":days===1?"Falta 1 dia":"Faltam "+days+" dias";
+  var o=/OBJETIVO:\s*\n([^;\n]+)/i.exec(w.body||"");
+  return '<section class="wsum" aria-label="Contagem regressiva"><div class="t-lab">Contagem regressiva</div><div class="cd-big">'+head+'</div><div class="cd-sub">para a '+esc(tl)+' · '+DN[d.getDay()]+', '+dm(w.date)+(o?'<br>Objetivo: '+esc(o[1].trim()):'')+'</div></section>';
+}
+function planCard(S){
+  var PW={},tot=0;
+  Object.keys(CFG.WL||{}).forEach(function(k){var m=/^Semana\s+(\d+)/i.exec(CFG.WL[k]);if(m&&+m[1]>=1){PW[k]=+m[1];if(+m[1]>tot)tot=+m[1]}});
+  var pw=S.ws.filter(function(x){return PW[wkn(pd(x.date))]});
+  if(!pw.length)return "";
+  var done=0,kd=0,kt=0;pw.forEach(function(x){var k=kmOf(x);kt+=k;if(C[x.id]){done++;kd+=k}});
+  var pct=Math.round(done/pw.length*100),head,sub="";
+  if(S.t<pw[0].date){head="Começa em "+dm(pw[0].date);sub=tot+" semanas de plano"}
+  else{var ref=pw.filter(function(x){return x.date>=S.t})[0]||pw[pw.length-1],wk=wkn(pd(ref.date));head="Semana "+PW[wk]+" de "+tot;sub=CFG.WL[wk]||""}
+  return '<section class="wsum" aria-label="Progresso do plano"><div class="ws-row"><div><div class="t-lab">Progresso do plano</div><div class="ws-sub">'+esc(sub)+'</div></div><div class="ws-num"><b style="font-size:22px">'+esc(head)+'</b></div></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><i style="width:'+pct+'%"></i></div>'+
+   '<div class="ws-km"><span>Treinos do plano</span><span><b>'+done+'</b> de '+pw.length+'</span></div><div class="ws-km" style="margin-top:6px;padding-top:0;border:0"><span>Km do ciclo</span><span><b>'+fk(kd)+'</b> de '+fk(kt)+' km</span></div></section>';
+}
+function statsCard(S){
+  function st(n,l){return '<div class="st"><b>'+n+'</b><span>'+l+'</span></div>'}
+  return '<section class="wsum" aria-label="Seus números"><div class="t-lab">Seus números</div><div class="stats">'+st(S.done,"treinos feitos")+st(fk(S.kd)+" km","acumulados")+st("🔥 "+S.streak,"treinos seguidos")+st(S.wc,S.wc===1?"semana completa":"semanas completas")+'</div></section>';
+}
+function medalsCard(S){
+  var M=[["🥇","Primeiro treino",S.done>=1],["✅","Semana completa",S.wc>=1],["🏃","10 treinos",S.done>=10],["🔥","5 seguidos",S.best>=5],["🎯","25 km",S.kd>=25],["🏅","50 km",S.kd>=50],["⭐","4 semanas completas",S.wc>=4],["🏆","Avaliação de recuperação",S.testDone]];
+  var n=M.filter(function(m){return m[2]}).length;
+  return '<section class="wsum" aria-label="Conquistas"><div class="ws-row"><div class="t-lab">Conquistas</div><div class="ws-sub" style="margin:0">'+n+' de '+M.length+'</div></div><div class="medals">'+
+   M.map(function(m){return '<div class="md'+(m[2]?'':' lock')+'"><span class="mi" aria-hidden="true">'+m[0]+'</span>'+m[1]+(m[2]?'':'<span class="sr" style="position:absolute;left:-9999px"> (bloqueada)</span>')+'</div>'}).join("")+'</div></section>';
+}
 function home(){
+  var S=statsAll();
   var now=new Date(),h=now.getHours(),g=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
   return '<header>'+logo()+'<h1>'+g+(NM?', '+esc(NM):'')+'!</h1>'+(NM?'<button class="back" id="rename">✏️ Mudar nome</button>':'')+'</header><main>'+
    (NM?'':'<form class="card ask" id="ask"><h2>Como você se chama?</h2><p>Seu nome fica salvo só neste aparelho.</p><input id="f-n" autocomplete="given-name" maxlength="40" placeholder="Seu nome" required><button class="btn">Salvar</button></form>')+
-   todayCard()+weekSummary()+avisoCard()+
+   medalsCard(S)+todayCard()+avisoCard()+weekSummary()+countdownCard(S)+planCard(S)+statsCard(S)+
    '</main>';
 }
 var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
@@ -231,21 +290,21 @@ function treinos(){
       out+='<div class="wk">'+esc(wl)+(editor?' <button class="wkedit" data-wk="'+wk+'" title="Editar nome da semana">✏️</button>':'')+'</div><div class="workout-grid">';
       last=wk;gridOpen=true;
     }
-    var d=pd(w.date),dn=DN[d.getDay()],ok=!!C[w.id],tl=String(w.body||"").split(/\r?\n/)[0].trim(),k=kmOf(w);
-    var nm=tl.replace(/\s*-\s*[\d.,]+\s*km\s*$/i,"").trim()||"Treino de corrida",U=nm.toUpperCase();
-    var lb=/^TESTE/.test(U)?"Teste":cap(nm.replace(/^treino\s+(de\s+)?/i,"").toLowerCase()||"corrida");
+    var d=pd(w.date),dn=DS[(d.getDay()+6)%7],ok=!!C[w.id],tl=String(w.body||"Treino de corrida").split(/\r?\n/)[0].trim(),U=tl.toUpperCase();
+    var title=tl.replace(/^TREINO\s+(DE\s+)?/i,"").trim()||tl||"Treino de corrida";
     var cl=/REGENERATIV/.test(U)?"reg":/PROGRESSIV/.test(U)?"prog":/RODAGEM/.test(U)?"rod":/INTERVAL/.test(U)?"int":/FARTLEK/.test(U)?"fart":/TEMPO/.test(U)?"tempo":/LEVE/.test(U)?"leve":/^TESTE/.test(U)?"teste":"def";
-    out+='<article class="wcard t-'+cl+(ok?' done':'')+'"><button type="button" class="wmain" data-open="'+esc(w.id)+'" aria-label="Abrir treino de '+esc(dn)+' '+dm(w.date)+'">'+
-      '<span class="wdate">'+d.getDate()+' de '+MES[d.getMonth()]+'</span><span class="wday">'+esc(dn)+'</span><span class="wname">'+esc(cap(nm.toLowerCase()))+'</span>'+
-      '<span class="wmeta"><span class="wchip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="4.5" r="1.8"/><path d="M4.5 12.5 8 10l4-1.2 2.6 3 3.4 1M9.5 21l2-5.5 3 2.6 1 3.9M12.2 8.8l-1.2 4.4"/></svg>'+esc(lb)+'</span>'+(k?'<span class="wkm">• '+fk(k)+' km</span>':'')+'</span></button>'+
-      '<button type="button" class="wchk'+(ok?' on':'')+'" data-chk="'+esc(w.id)+'" role="checkbox" aria-checked="'+ok+'" aria-label="Marcar treino como feito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></article>';
+    out+='<button type="button" class="workout-tile t-'+cl+(ok?' done':'')+'" data-open="'+esc(w.id)+'" aria-label="Abrir treino de '+esc(dn)+' '+dm(w.date)+'">'+
+      '<span class="workout-top"><span class="workout-day">'+esc(dn)+'</span><span class="workout-status">'+(ok?'✓ Executado':'Pendente')+'</span></span>'+
+      '<span class="workout-title">'+esc(title)+'</span>'+
+      '<span class="workout-date">'+dm(w.date)+'</span>'+
+      '<span class="workout-open">Toque para abrir →</span></button>';
   });
   if(gridOpen)out+='</div>';
   if(!ws.length)out='<div class="msg">Nenhum treino cadastrado ainda.</div>';
   return '<header>'+logo()+'<h1>Treinos</h1></header><main class="treinos-main">'+
     (editor?'<button class="btn" id="new">+ Novo treino</button>':'')+
     '<div class="treinos-layout">'+
-    '<aside class="gym-notice"><h2><span class="gym-icon">🏋️</span>Fortalecimento</h2><p>Foco em recuperação: nesta semana sem corrida. Musculação segunda, quarta e sexta, sem treinar pernas até a falha e sem reproduzir a dor. Natação leve terça e sábado. Quinta e domingo são descanso.</p></aside>'+
+    '<aside class="gym-notice"><h2><span class="gym-icon">🏋️</span>Recuperação</h2><p>Musculação segunda, quarta e sexta, sem reproduzir a dor e sem treinar pernas até a falha. Nesta semana, sem corrida: natação leve terça e sábado. Quinta e domingo, descanso.</p></aside>'+
     '<section class="treinos-list">'+out+'</section>'+
     '</div></main>';
 }
